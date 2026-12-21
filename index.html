@@ -8,8 +8,14 @@
    2 kraljevski plava    7 roza
    3 žuta                8 crna i srebrna
    4 smaragdno zelena    9 narančasta
-   5 crvena             10 tirkizna */
-const BOJA = 1;
+   5 crvena             10 tirkizna
+   11 POSEBNA: za nekoga tko ti je jako drag (srce i srca koja lebde)
+   12 SIMPATIJA: opušteno, bez pretjerivanja (ime iza torte) */
+const SIMPATIJA = `Sretan rođendan! Nadam se da ti dan prođe baš onako kako voliš: uz dobru ekipu, dobru hranu i barem jedan razlog za smijeh do suza.
+
+S tobom je uvijek nekako zanimljivije, pa eto, red je bio da se potrudim malo više od obične poruke.`; // samo za temu 12
+const POSEBNA = `Postoje ljudi koji svijet čine ljepšim samim time što postoje. Za mene ste to Vi.`; // samo za temu 11
+const BOJA = 12;
 const IME = `prijatelju`;          // kome pišeš
 const OD = `Vaš prijatelj`;        // od koga je
 const PISMO = `Povodom Vašeg rođendana upućujem Vam iskrene i srdačne čestitke.
@@ -58,7 +64,9 @@ const TEME = [
   ['#35081f','#9c2a63','#ffc2da','#fff0f6','#ff6fab','#aa668a'],
   ['#08080a','#2e3038','#cfd3dc','#ffffff','#8f96a8','#5b5f6a'],
   ['#2a0e00','#8c3b05','#ffb347','#fff2e2','#ff7a1a','#a06a44'],
-  ['#021f24','#0b6470','#7ff0e3','#ecfffd','#23c4cf','#4a8288']
+  ['#021f24','#0b6470','#7ff0e3','#ecfffd','#23c4cf','#4a8288'],
+  ['#1b0616','#7a2455','#f2b8a0','#fff5ee','#ff5c8a','#a5607c'],
+  ['#0f1030','#3b3a78','#ffc7a1','#fdf6f0','#9fa8ff','#6d6ca8']
 ];
 const [BG, SJAJ, A, K, D, M] = TEME[BOJA - 1] || TEME[0];
 [['bg',BG],['sjaj',SJAJ],['a',A],['k',K]].forEach(([n, v]) => document.documentElement.style.setProperty('--' + n, v));
@@ -100,7 +108,18 @@ def.outerHTML = `<defs xmlns="http://www.w3.org/2000/svg"><radialGradient id="g"
 const sjajSvijece = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
 Object.entries({cx: 200, cy: 130, r: 80, fill: 'url(#g)', opacity: 0}).forEach(([k, v]) => sjajSvijece.setAttribute(k, v));
 s.append(sjajSvijece);
-const N = Math.max(koverta.length, torta.length);
+const posebna = Number(BOJA) === 11;
+const srce = posebna ? oblik((x, y) => {
+  const u = (x - 200) / 130, v = (255 - y) / 120, q = u*u + v*v - 1, f = q*q*q - u*u*v*v*v;
+  return f <= 0 && (f > -.03 ? A : D);
+}) : [];
+const N = Math.max(koverta.length, torta.length, srce.length);
+if (posebna){
+  const dodatak = document.createElement('p');
+  dodatak.textContent = POSEBNA;
+  dodatak.style.fontStyle = 'italic';
+  $('potpis').before(dodatak);
+}
 const P = Array.from({length: N}, (_, i) => {
   const p = {x: R() * 400, y: R() * 440, i};
   p.e = novi(znak(i), '#000', 0, 0);
@@ -121,7 +140,12 @@ const natpis = novi(IME, BG, 200, 356);
 natpis.setAttribute('style', `font:400 28px 'EB Garamond',serif;stroke:${K};stroke-width:7px;paint-order:stroke`);
 natpis.setAttribute('opacity', 0);
 if (IME.length > 12){ natpis.setAttribute('textLength', 210); natpis.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
-let faza = 0, iskre = [], idu = 0;
+let faza = 0, iskre = [], idu = 0, uSrcu = false;
+const srca = Array.from({length: posebna ? 24 : 0}, (_, i) => {
+  const e = novi('♥', i % 2 ? D : A, R() * 400, 0);
+  e.style.fontSize = 8 + R() * 14 + 'px';
+  return {e, f: R()};
+});
 postavi(koverta);
 function vatromet(x, y){
   const boja = [A, D, K][idu++ % 3];
@@ -140,6 +164,7 @@ function dodir(e){
     faza = 2;
     $('uputa').textContent = 'Vaše pismo nalazi se ispod. Dodirnite nebo za još vatrometa.';
     $('pismo').hidden = false;
+    if (posebna) setTimeout(() => { uSrcu = true; postavi(srce); natpis.setAttribute('y', 240); }, 2200);
     [[90,90],[310,70],[200,50],[70,190],[330,180]].forEach((t, i) => setTimeout(() => vatromet(...t), i * 450));
   } else if (e.clientX !== undefined){
     const r = s.getBoundingClientRect();
@@ -159,9 +184,14 @@ function crtaj(ms){
   }
   zvijezde.forEach((z, i) => z.setAttribute('opacity', mirno ? .5 : .2 + .6 * Math.abs(Math.sin(t + i))));
   sjajSvijece.setAttribute('opacity', faza === 1 ? (mirno ? .8 : .8 + Math.sin(t * 9) * .15) : 0);
+  srca.forEach(q => {
+    const u = mirno ? q.f : (q.f + t * .06) % 1;
+    q.e.setAttribute('y', 440 - u * 440);
+    q.e.setAttribute('opacity', .7 * Math.sin(u * 3.14));
+  });
   for (const q of plamen){
     const u = mirno ? q.f : (q.f + t * (faza === 2 ? .25 : .9)) % 1;
-    q.e.setAttribute('opacity', faza === 0 ? 0 : 1 - u);
+    q.e.setAttribute('opacity', faza === 0 || uSrcu ? 0 : 1 - u);
     q.e.textContent = faza === 2 ? '~' : u < .5 ? '8' : ',';
     q.e.setAttribute('fill', faza === 2 ? '#a9a0a3' : u < .3 ? '#fff6c8' : u < .65 ? '#ffd45c' : '#ff8a2e');
     q.e.setAttribute('x', 200 + q.k * 17 * (faza === 2 ? u * 2 : 1 - u) + Math.sin(t * 6 + u * 5) * 4 * u);
@@ -176,6 +206,34 @@ function crtaj(ms){
   requestAnimationFrame(crtaj);
 }
 requestAnimationFrame(crtaj);
+if (Number(BOJA) === 12){
+  $('pozdrav').textContent = `Hej, ${IME},`;
+  $('tekst').textContent = SIMPATIJA;
+  const svg = (tag, a, tekst = '') => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v));
+    e.textContent = tekst; return e;
+  };
+  const uzorak = svg('pattern', {id: 'u', width: 24, height: 18, patternUnits: 'userSpaceOnUse'});
+  uzorak.append(svg('text', {x: 12, y: 8, fill: D}, '1,a'), svg('text', {x: 6, y: 17, fill: A}, ';7'));
+  const ime = svg('text', {x: 200, y: 190, fill: 'url(#u)', opacity: 0}, IME);
+  ime.style.cssText = `font:700 ${Math.min(110, 560 / Math.max(IME.length, 1))}px 'Courier Prime',monospace;transition:opacity 2s`;
+  s.prepend(uzorak, ime);
+  s.addEventListener('click', () => { ime.setAttribute('opacity', .75); natpis.style.display = 'none'; });
+  s.addEventListener('keydown', () => { ime.setAttribute('opacity', .75); natpis.style.display = 'none'; });
+  const bon = document.createElement('button');
+  bon.textContent = 'Otvori mali poklon';
+  bon.style.cssText = `font:inherit;cursor:pointer;background:${BG};color:${K};border:0;border-radius:99px;padding:.5rem 1.4rem`;
+  bon.onclick = () => { bon.textContent = 'Bon za jednu kavu. Vrijedi kad god ti paše ☕'; };
+  $('potpis').after(bon);
+  if (!mirno) setInterval(() => {
+    if (document.hidden) return;
+    const x = R() * 250, y = R() * 90;
+    const z = svg('text', {x, y, fill: K}, '·,-~*');
+    s.append(z);
+    z.animate([{transform: 'none', opacity: 1}, {transform: 'translate(140px,70px)', opacity: 0}], 1100).onfinish = () => z.remove();
+  }, 2600);
+}
 </script>
 </body>
 </html>
