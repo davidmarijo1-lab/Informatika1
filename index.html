@@ -15,20 +15,18 @@ const SIMPATIJA = `Sretan rođendan! Nadam se da ti dan prođe baš onako kako v
 
 S tobom je uvijek nekako zanimljivije, pa eto, red je bio da se potrudim malo više od obične poruke.`; // samo za temu 12
 const POSEBNA = `Postoje ljudi koji svijet čine ljepšim samim time što postoje. Za mene ste to Vi.`; // samo za temu 11
-const BOJA = 8;
-const IME = `Tata`;          // kome pišeš
-const OD = `David`;        // od koga je
-const PISMO = `Dragi tata,
+const BOJA = 12;
+/* ZAKLJUČANO: upiši da (crni ekran, lanci i katanac) ili ne (sve radi normalno) */
+const ZAKLJUCANO = `ne`;
+const IME = `prijatelju`;          // kome pišeš
+const OD = `Vaš prijatelj`;        // od koga je
+const PISMO = `Povodom Vašeg rođendana upućujem Vam iskrene i srdačne čestitke.
 
-sretan ti rođendan!
+Ovaj dan prigoda je da se s poštovanjem osvrnemo na sve što ste dosad postigli i na trag koji ostavljate u životima ljudi oko sebe. Vaše prijateljstvo smatram iznimnom vrijednošću.
 
-Možda ti to ne govorim dovoljno često, ali hvala ti za sve. Hvala ti za strpljenje, za savjete (čak i one koje nisam odmah poslušao) i za to što znam da uvijek mogu računati na tebe. Mnoge stvari koje si za mene uradio tek sada počinjem cijeniti kako treba.
+U godini koja je pred Vama želim Vam dobro zdravlje, unutarnji mir, uspjeh u svemu što poduzmete i mnogo trenutaka ispunjenih radošću.
 
-Želim ti puno zdravlja, smijeha i mirnih dana, i da imaš više vremena za ono što voliš. A ja se nadam da ćemo ove godine imati još puno zajedničkih trenutaka.
-
-Volim te!
-
-Tvoj sin`;
+Sretan rođendan.`;
 /* ✏️ KRAJ, ispod ne moraš ništa dirati */
 </script>
 <meta charset="utf-8">
@@ -237,6 +235,23 @@ if (Number(BOJA) === 12){
     s.append(z);
     z.animate([{transform: 'none', opacity: 1}, {transform: 'translate(140px,70px)', opacity: 0}], 1100).onfinish = () => z.remove();
   }, 2600);
+}
+if (ZAKLJUCANO.trim().toLowerCase() === 'da'){
+  let karike = '';
+  for (let i = 0; i < 17; i++){
+    const x = i * 25, sir = i % 2 ? 'rx="18" ry="5"' : 'rx="18" ry="12"';
+    for (const [y, kut] of [[100 + i * 25, 45], [500 - i * 25, -45]])
+      karike += `<ellipse cx="${x}" cy="${y}" ${sir} transform="rotate(${kut} ${x} ${y})" fill="none" stroke="#777d86" stroke-width="6"/>`;
+  }
+  document.body.style.cssText = 'margin:0;background:#000;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:1rem';
+  document.documentElement.style.background = '#000';
+  document.body.innerHTML = `<svg viewBox="0 0 400 600" style="cursor:default;max-height:75vh" aria-hidden="true">${karike}<path d="M160 280v-35a40 40 0 0 1 80 0v35" fill="none" stroke="#aab0ba" stroke-width="18"/><rect x="130" y="275" width="140" height="115" rx="14" fill="#c9a24b"/><circle cx="200" cy="320" r="15" fill="#000"/><path d="M194 325h12l6 35h-24z" fill="#000"/></svg><p id="zabrana" style="font:700 clamp(1.6rem,7vw,2.6rem) 'Courier Prime',monospace;color:#fff;min-height:2em"></p>`;
+  const poruka = 'Nije tvoj dan.';
+  let n = 0;
+  const tipkaj = setInterval(() => {
+    document.getElementById('zabrana').textContent = poruka.slice(0, ++n);
+    if (n >= poruka.length) clearInterval(tipkaj);
+  }, 140);
 }
 </script>
 </body>
