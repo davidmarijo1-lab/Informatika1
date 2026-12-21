@@ -3,152 +3,179 @@
 <head>
 <script>
 /* ✏️ OVDJE MIJENJAŠ TEKST (piši samo unutar navodnika ` `) */
-const IME = `DAVIDE`;          // kome pišeš
-const OD = `David MArijolovć`; // od koga je
-const PISMO = `S osobitim zadovoljstvom i bez ikakve službene dužnosti obraćam ti se povodom tvog rođendana.
+/* BOJA: upiši broj od 1 do 10
+   1 bordo i zlatna      6 ljubičasta
+   2 kraljevski plava    7 roza
+   3 žuta                8 crna i srebrna
+   4 smaragdno zelena    9 narančasta
+   5 crvena             10 tirkizna */
+const BOJA = 1;
+const IME = `prijatelju`;          // kome pišeš
+const OD = `Vaš prijatelj`;        // od koga je
+const PISMO = `Povodom Vašeg rođendana upućujem Vam iskrene i srdačne čestitke.
 
-Ovim se pismom potvrđuje da je svijet s tobom znatno zabavniji, glasniji i bolji. Prigovori na tu činjenicu ne primaju se.
+Ovaj dan prigoda je da se s poštovanjem osvrnemo na sve što ste dosad postigli i na trag koji ostavljate u životima ljudi oko sebe. Vaše prijateljstvo smatram iznimnom vrijednošću.
 
-Neka ti nova godina života donese zdravlje, mirne noći, lude dane, pun novčanik i ljude koji te cijene onoliko koliko zaslužuješ.
+U godini koja je pred Vama želim Vam dobro zdravlje, unutarnji mir, uspjeh u svemu što poduzmete i mnogo trenutaka ispunjenih radošću.
 
-Sretan ti rođendan!`;
+Sretan rođendan.`;
 /* ✏️ KRAJ, ispod ne moraš ništa dirati */
 </script>
 <meta charset="utf-8">
-<title>Sretan rođendan!</title>
-<meta name="claude:search" content="A Croatian birthday greeting page. The visitor blows out candles on a cake by tapping them, then confetti falls and a formal, playful letter appears.">
+<title>Rođendanska čestitka</title>
+<meta name="claude:search" content="A Croatian birthday card drawn in SVG from letters, digits and commas. Tapping the envelope turns it into a cake with a flickering candle; blowing it out starts fireworks and reveals a formal letter.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=EB+Garamond&display=swap" rel="stylesheet">
 <style>
-:root{--noc:#2a0712;--zlato:#d9b36a;--svj:#f7e7bd;--papir:#f6efe0;--tinta:#321019;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--noc)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--noc:#1c040c}}
-:root[data-theme="dark"]{--noc:#1c040c}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg,#23060f)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#6b1630,var(--noc) 70%);color:var(--svj);font:500 1.3rem/1.6 "Cormorant Garamond",serif;text-align:center;padding:2rem 1.4rem 4rem;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:12px;border:1px solid var(--zlato);outline:1px solid var(--zlato);outline-offset:4px;pointer-events:none;opacity:.6}
-h1{font:400 clamp(3.4rem,13vw,7.5rem)/1.15 "Pinyon Script",cursive;margin:1rem 0;padding:0 .2em;background:linear-gradient(100deg,#a67c37 20%,#fff3cc 45%,#d9b36a 60%,#a67c37 85%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sjaj 6s linear infinite;overflow-wrap:anywhere}
-@keyframes sjaj{to{background-position:250% 0}}
-button{font:600 1.2rem "Cormorant Garamond",serif;cursor:pointer}
-button:focus-visible{outline:3px solid #fff;outline-offset:4px}
-#pecat{display:block;margin:3rem auto 1rem;width:140px;height:140px;border:0;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#c5364f,#76101f 70%);box-shadow:inset 0 0 0 10px #8c1a2c,inset 0 0 0 12px #d9b36a88,0 14px 30px #0008;color:var(--svj);font:400 4.2rem "Pinyon Script",cursive;transition:transform .3s}
-#pecat:hover{transform:scale(1.07) rotate(-5deg)}
-.torta{max-width:320px;margin:3rem auto 1rem}
-.svijece{display:flex;justify-content:space-around;padding:0 2rem}
-.s{background:none;border:0;padding:0;width:44px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.s::before{content:"";width:14px;height:28px;background:linear-gradient(#fff6c8,#ff9d2e);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 30px 10px #ffb02e66;margin-bottom:4px;animation:plamen .6s ease-in-out infinite alternate}
-@keyframes plamen{to{transform:scale(.88,1.1)}}
-.s::after{content:"";width:8px;height:66px;background:linear-gradient(90deg,#a67c37,#fff0c0,#a67c37)}
-.s.ugasena::before{opacity:0;box-shadow:none;animation:none}
-.kat{height:70px;background:linear-gradient(90deg,#d8cbb0,#fffaf0 40%,#d8cbb0);border-bottom:8px solid var(--zlato);border-radius:10px 10px 0 0}
-.kat+.kat{height:85px;margin:0 -24px}
-.dno{height:10px;margin:0 -44px;background:var(--zlato);border-radius:8px}
-article{background:var(--papir);color:var(--tinta);max-width:36rem;margin:3rem auto;padding:3rem 2rem;text-align:left;border:1px solid var(--zlato);box-shadow:inset 0 0 0 8px var(--papir),inset 0 0 0 9px var(--zlato),0 24px 60px #0009}
-article h2{font:italic 500 2rem/1.2 "Cormorant Garamond",serif;margin-top:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 22rem,var(--sjaj),var(--bg) 34rem);color:var(--k);font:1.2rem/1.7 "EB Garamond",serif;text-align:center;padding:1.5rem 1rem 3rem}
+h1{font-weight:400;font-size:clamp(1.8rem,7vw,2.8rem);margin:0}
+svg{display:block;width:100%;max-width:500px;margin:auto;cursor:pointer;touch-action:manipulation;font:700 10.5px "Courier Prime",monospace;text-anchor:middle}
+svg:focus-visible{outline:2px solid var(--k)}
+article{max-width:36rem;margin:1rem auto;background:var(--k);color:var(--bg);padding:2.5rem 1.6rem;text-align:left;box-shadow:inset 0 0 0 7px var(--k),inset 0 0 0 9px var(--a),0 20px 50px #0007}
 #tekst{white-space:pre-line}
-#potpis{text-align:right;font:400 2.2rem/1.3 "Pinyon Script",cursive}
+#potpis{text-align:right;font-style:italic}
 [hidden]{display:none}
-.gumb{background:none;color:var(--svj);border:1px solid var(--zlato);padding:.7rem 2rem}
-i{position:fixed;top:-20px;width:8px;height:14px;pointer-events:none;animation:pad 4s linear forwards}
-@keyframes pad{to{transform:translateY(110vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){i{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<h1>Sretan rođendan, <span id="ime"></span>!</h1>
-<p id="uputa" aria-live="polite">Stiglo je nešto samo za tebe. Dodirni pečat.</p>
-<button id="pecat" aria-label="Otvori pozivnicu"></button>
-<div class="torta" id="torta" hidden>
-  <div class="svijece" id="svijece"></div>
-  <div class="kat"></div><div class="kat"></div><div class="dno"></div>
-</div>
+<h1 id="naslov"></h1>
+<p id="uputa" aria-live="polite">Dodirnite kovertu.</p>
+<svg id="s" viewBox="0 0 400 440" role="button" tabindex="0" aria-label="Interaktivna čestitka"></svg>
 <article id="pismo" hidden>
-  <h2 id="pozdrav"></h2>
-  <p id="tekst"></p>
-  <p id="potpis"></p>
+<p id="pozdrav"></p><p id="tekst"></p><p id="potpis"></p>
 </article>
-<button class="gumb" id="opet" hidden>Proslavi još jednom</button>
 <script>
-const $ = id => document.getElementById(id);
-$('ime').textContent = IME;
+const $ = id => document.getElementById(id), s = $('s'), R = Math.random;
+const TEME = [
+  ['#23060f','#6b1630','#e3bc6f','#fff3dc','#ec6a80','#93606a'],
+  ['#050b2a','#1c3484','#e6c36a','#eef3ff','#6fa0ff','#56679e'],
+  ['#2e2300','#8a6a00','#ffd400','#fff8c2','#ffab00','#a8902c'],
+  ['#03211a','#0d5c45','#d9c27a','#effff6','#48d39b','#4c7f6c'],
+  ['#2b0303','#8f0f12','#ffc857','#fff1ea','#ff4d4d','#a45a55'],
+  ['#160727','#4b1d7a','#d7a8ff','#f8efff','#a86bff','#75598f'],
+  ['#35081f','#9c2a63','#ffc2da','#fff0f6','#ff6fab','#aa668a'],
+  ['#08080a','#2e3038','#cfd3dc','#ffffff','#8f96a8','#5b5f6a'],
+  ['#2a0e00','#8c3b05','#ffb347','#fff2e2','#ff7a1a','#a06a44'],
+  ['#021f24','#0b6470','#7ff0e3','#ecfffd','#23c4cf','#4a8288']
+];
+const [BG, SJAJ, A, K, D, M] = TEME[BOJA - 1] || TEME[0];
+[['bg',BG],['sjaj',SJAJ],['a',A],['k',K]].forEach(([n, v]) => document.documentElement.style.setProperty('--' + n, v));
+$('naslov').textContent = `Sretan rođendan, ${IME}`;
 $('pozdrav').textContent = `Poštovanje, ${IME},`;
 $('tekst').textContent = PISMO;
-$('potpis').textContent = `Uz iskrene čestitke, ${OD}`;
-
-function konfeti(){
-  for (let n = 0; n < 120; n++){
-    const k = document.createElement('i');
-    k.style.left = Math.random()*100 + 'vw';
-    k.style.background = ['#d9b36a','#fff0c0','#a67c37','#f6efe0'][n%4];
-    k.style.animationDelay = Math.random()*1.5 + 's';
-    document.body.append(k);
-    setTimeout(() => k.remove(), 5500);
+$('potpis').textContent = OD;
+const ZNAKOVI = 'sretanrođendan0123456789,.;';
+const znak = i => ZNAKOVI[i % ZNAKOVI.length];
+function novi(ch, boja, x, y){
+  const e = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  e.textContent = ch; e.setAttribute('fill', boja); e.setAttribute('x', x); e.setAttribute('y', y);
+  s.append(e); return e;
+}
+function oblik(f){
+  const t = [];
+  for (let y = 100; y <= 410; y += 8) for (let x = 40; x <= 360; x += 7){
+    const b = f(x, y); if (b) t.push([x, y, b]);
+  }
+  return t;
+}
+const koverta = oblik((x, y) => {
+  if (x < 50 || x > 350 || y < 150 || y > 340) return;
+  if (Math.hypot(x - 200, y - 250) < 34) return D;
+  const kosa = 150 + (150 - Math.abs(x - 200)) * .66;
+  if (x < 60 || x > 340 || y < 160 || y > 330 || Math.abs(y - kosa) < 6) return A;
+  if ((x + y) % 3 === 0) return M;
+});
+const torta = oblik((x, y) => {
+  const d = Math.abs(x - 200);
+  if (y >= 390) return d < 160 && y <= 400 && A;
+  if (y >= 300) return d < 130 && (y < 320 + 8 * Math.sin(x / 9) ? K : D);
+  if (y >= 220) return d < 90 && (y < 240 + 8 * Math.sin(x / 8) ? K : A);
+  if (y >= 160) return d < 10 && (y % 24 < 12 ? K : D);
+});
+const zvijezde = Array.from({length: 70}, (_, i) => novi(i % 3 ? '.' : '*', i % 2 ? A : K, R() * 400, R() * 440));
+const def = novi('', 'none', 0, 0);
+def.outerHTML = `<defs xmlns="http://www.w3.org/2000/svg"><radialGradient id="g"><stop stop-color="${A}" stop-opacity=".6"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient></defs>`;
+const sjajSvijece = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+Object.entries({cx: 200, cy: 130, r: 80, fill: 'url(#g)', opacity: 0}).forEach(([k, v]) => sjajSvijece.setAttribute(k, v));
+s.append(sjajSvijece);
+const N = Math.max(koverta.length, torta.length);
+const P = Array.from({length: N}, (_, i) => {
+  const p = {x: R() * 400, y: R() * 440, i};
+  p.e = novi(znak(i), '#000', 0, 0);
+  return p;
+});
+function postavi(o){
+  P.forEach((p, i) => {
+    const t = o[i];
+    p.tx = t ? t[0] : 200; p.ty = t ? t[1] : 350;
+    p.e.setAttribute('fill', t ? t[2] : 'transparent');
+  });
+}
+const plamen = Array.from({length: 45}, (_, i) => {
+  const e = novi(',', '#ffd45c', 0, 0);
+  return {e, f: R(), k: R() * 2 - 1};
+});
+const natpis = novi(IME, BG, 200, 356);
+natpis.setAttribute('style', `font:400 28px 'EB Garamond',serif;stroke:${K};stroke-width:7px;paint-order:stroke`);
+natpis.setAttribute('opacity', 0);
+if (IME.length > 12){ natpis.setAttribute('textLength', 210); natpis.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+let faza = 0, iskre = [], idu = 0;
+postavi(koverta);
+function vatromet(x, y){
+  const boja = [A, D, K][idu++ % 3];
+  for (let i = 0; i < 50; i++){
+    const a = i / 50 * 6.283, v = 1 + R() * 3;
+    iskre.push({e: novi(znak(i), boja, x, y), x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, z: 1});
   }
 }
-let traje = false;
-function svemir(){
-  if (traje) return;
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  traje = true;
-  const c = document.createElement('canvas'), x = c.getContext('2d');
-  const W = c.width = innerWidth, H = c.height = innerHeight;
-  c.style.cssText = 'position:fixed;inset:0;z-index:20;background:#12020a;cursor:pointer';
-  x.font = '100px "Pinyon Script", cursive';
-  const vel = Math.min(H * .3, 100 * W * .85 / x.measureText(IME).width);
-  x.font = vel + 'px "Pinyon Script", cursive';
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
-  x.fillStyle = '#fff';
-  x.fillText(IME, W/2, H/2);
-  const d = x.getImageData(0, 0, W, H).data, mete = [];
-  for (let py = 0; py < H; py += 3) for (let px = 0; px < W; px += 3) if (d[(py*W+px)*4+3] > 128) mete.push([px, py]);
-  const korak = Math.max(1, mete.length / 2500), P = [];
-  for (let n = 0; n < mete.length; n += korak){
-    const [tx, ty] = mete[Math.floor(n)], a = Math.random()*7, v = 2 + Math.random()*9;
-    P.push({tx, ty, x: Math.random()*W, y: Math.random()*H, vx: Math.cos(a)*v, vy: Math.sin(a)*v, b: ['#d9b36a','#fff0c0','#ffffff','#e8798c'][P.length%4]});
+function dodir(e){
+  if (faza === 0){
+    faza = 1; postavi(torta);
+    setTimeout(() => natpis.setAttribute('opacity', 1), 1200);
+    P.forEach(p => { p.x += R() * 160 - 80; p.y += R() * 160 - 80; });
+    $('uputa').textContent = 'Zamislite želju i dodirnite svijeću ili tortu.';
+  } else if (faza === 1){
+    faza = 2;
+    $('uputa').textContent = 'Vaše pismo nalazi se ispod. Dodirnite nebo za još vatrometa.';
+    $('pismo').hidden = false;
+    [[90,90],[310,70],[200,50],[70,190],[330,180]].forEach((t, i) => setTimeout(() => vatromet(...t), i * 450));
+  } else if (e.clientX !== undefined){
+    const r = s.getBoundingClientRect();
+    vatromet((e.clientX - r.left) / r.width * 400, (e.clientY - r.top) / r.height * 440);
+  } else vatromet(60 + R() * 280, 50 + R() * 150);
+}
+s.onclick = dodir;
+s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); dodir({}); } };
+const mirno = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function crtaj(ms){
+  const t = ms / 1000;
+  for (const p of P){
+    const k = mirno ? 1 : .03 + (p.i % 7) * .008;
+    p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k;
+    p.e.setAttribute('x', p.x);
+    p.e.setAttribute('y', p.y + (mirno ? 0 : Math.sin(t * 2 + p.x / 30) * 1.5));
   }
-  x.clearRect(0, 0, W, H);
-  document.body.append(c);
-  let start;
-  const kraj = () => { if (!traje) return; traje = false; c.remove(); konfeti(); $('pismo').scrollIntoView({behavior:'smooth'}); };
-  c.onclick = kraj;
-  function crtaj(t){
-    if (!traje) return;
-    start ??= t;
-    const s = (t - start) / 1000;
-    x.fillStyle = 'rgba(18,2,10,.3)';
-    x.fillRect(0, 0, W, H);
-    for (const p of P){
-      if (s < 4){ p.x += (p.tx - p.x)*.045; p.y += (p.ty - p.y)*.045; }
-      else { p.x += p.vx; p.y += p.vy; p.vy += .12; }
-      x.fillStyle = p.b;
-      x.fillRect(p.x + Math.random() - .5, p.y + Math.random() - .5, 2.2, 2.2);
-    }
-    if (s < 5.8) requestAnimationFrame(crtaj); else kraj();
+  zvijezde.forEach((z, i) => z.setAttribute('opacity', mirno ? .5 : .2 + .6 * Math.abs(Math.sin(t + i))));
+  sjajSvijece.setAttribute('opacity', faza === 1 ? (mirno ? .8 : .8 + Math.sin(t * 9) * .15) : 0);
+  for (const q of plamen){
+    const u = mirno ? q.f : (q.f + t * (faza === 2 ? .25 : .9)) % 1;
+    q.e.setAttribute('opacity', faza === 0 ? 0 : 1 - u);
+    q.e.textContent = faza === 2 ? '~' : u < .5 ? '8' : ',';
+    q.e.setAttribute('fill', faza === 2 ? '#a9a0a3' : u < .3 ? '#fff6c8' : u < .65 ? '#ffd45c' : '#ff8a2e');
+    q.e.setAttribute('x', 200 + q.k * 17 * (faza === 2 ? u * 2 : 1 - u) + Math.sin(t * 6 + u * 5) * 4 * u);
+    q.e.setAttribute('y', 155 - u * (faza === 2 ? 100 : 60));
   }
+  iskre = iskre.filter(q => {
+    q.x += q.vx; q.y += q.vy; q.vy += .035; q.z -= .012;
+    if (q.z <= 0){ q.e.remove(); return false; }
+    q.e.setAttribute('x', q.x); q.e.setAttribute('y', q.y); q.e.setAttribute('opacity', q.z);
+    return true;
+  });
   requestAnimationFrame(crtaj);
 }
-for (let n = 1; n <= 5; n++){
-  const b = document.createElement('button');
-  b.className = 's';
-  b.setAttribute('aria-label', 'Ugasi svjećicu ' + n);
-  b.onclick = () => {
-    b.classList.add('ugasena');
-    b.disabled = true;
-    if (document.querySelectorAll('.ugasena').length === 5){
-      $('uputa').textContent = 'Želja je poslana! Pismo te čeka ispod torte.';
-      $('pismo').hidden = $('opet').hidden = false;
-      setTimeout(svemir, 600);
-    }
-  };
-  $('svijece').append(b);
-}
-$('opet').onclick = svemir;
-$('pecat').textContent = Array.from(IME.trim())[0]?.toUpperCase() || '♥';
-$('pecat').onclick = () => {
-  $('pecat').hidden = true;
-  $('torta').hidden = false;
-  $('uputa').textContent = 'Zamisli želju pa dodirni svaku svjećicu da je ugasiš.';
-};
+requestAnimationFrame(crtaj);
 </script>
 </body>
 </html>
